@@ -1,16 +1,19 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUp, Loader2 } from "lucide-react";
+import { ArrowUp, Loader2, Square } from "lucide-react";
 import type { ReactNode } from "react";
 import { useLanguage } from "@/lib/language-context";
 
 export default function ChatInput({
   onSend,
   sending,
+  onStop,
   leadingAction,
 }: {
   onSend: (text: string) => void;
   sending: boolean;
+  /** When set, a stop button replaces the send button (bot is answering). */
+  onStop?: () => void;
   leadingAction?: ReactNode;
 }) {
   const [value, setValue] = useState("");
@@ -51,14 +54,27 @@ export default function ChatInput({
         />
         <div className="mt-1 flex items-center justify-between">
           {leadingAction}
-          <button
-            onClick={submit}
-            disabled={!canSend}
-            aria-label={t("chat.send")}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-white transition hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-30 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
-          >
-            {sending ? <Loader2 size={18} className="animate-spin" /> : <ArrowUp size={18} />}
-          </button>
+          {onStop ? (
+            <button
+              type="button"
+              onClick={onStop}
+              aria-label={t("chat.stop")}
+              title={t("chat.stop")}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-white transition hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
+            >
+              <Square size={14} fill="currentColor" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={submit}
+              disabled={!canSend}
+              aria-label={t("chat.send")}
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-white transition hover:bg-neutral-700 disabled:cursor-not-allowed disabled:opacity-30 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
+            >
+              {sending ? <Loader2 size={18} className="animate-spin" /> : <ArrowUp size={18} />}
+            </button>
+          )}
         </div>
       </div>
     </div>

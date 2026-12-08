@@ -20,6 +20,7 @@ import type { Conversation, Message } from "@/types/chat";
 interface ConvStatus {
   loading: boolean;
   error: string | null;
+  streaming?: boolean;
 }
 
 interface ChatContextValue {
@@ -30,6 +31,7 @@ interface ChatContextValue {
   sendMessage: (id: number | null, text: string) => Promise<number>;
   deleteConversation: (id: number) => Promise<void>;
   retry: (id: number) => void;
+  stop: (id: number) => void;
 }
 
 const ChatContext = createContext<ChatContextValue | null>(null);
@@ -51,6 +53,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<Record<string, ConvStatus>>({});
   const msgsRef = useRef<Record<string, Message[]>>({});
   const loaded = useRef(new Set<string>());
+  const controllers = useRef<Record<string, AbortController>>({});
 
   useEffect(() => {
     if (!ready) return;
@@ -96,7 +99,13 @@ export function ChatProvider({ children }: { children: ReactNode }) {
 
   const run = useCallback(
     async (id: string) => {
-      setSt(id, { loading: true, error: null });
+      controllers.current[id]?.abort();
+      const controller = new AbortController();
+      controllers.current[id] = controller;
+
+      setSt(id, { loading: true, error: null, streaming: true });
+
+      const assistantId = newId();
 
       try {
         const history = (msgsRef.current[id] ?? []).map(
@@ -105,8 +114,6 @@ export function ChatProvider({ children }: { children: ReactNode }) {
             content,
           }),
         );
-
-        const assistantId = newId();
 
         setMsgs(id, (m) => [
           ...m,
@@ -129,7 +136,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
                 : message,
             ),
           );
-        });
+        }, controller.signal);
 
         setSt(id, { loading: false, error: null });
 
@@ -140,11 +147,28 @@ export function ChatProvider({ children }: { children: ReactNode }) {
               : c,
           ),
         );
-      } catch {
+      } catch (error) {
+        if (controller.signal.aborted) {
+          // User pressed stop: keep the partial answer, drop it if nothing arrived yet.
+          setMsgs(id, (messages) =>
+            messages.filter(
+              (message) => message.id !== assistantId || message.content !== "",
+            ),
+          );
+          if (controllers.current[id] === controller) {
+            setSt(id, { loading: false, error: null });
+          }
+          return;
+        }
+        console.error("Streaming failed:", error);
         setSt(id, {
           loading: false,
           error: t("auth.genericError"),
         });
+      } finally {
+        if (controllers.current[id] === controller) {
+          delete controllers.current[id];
+        }
       }
     },
     [setMsgs, setSt, t],
@@ -217,6 +241,7 @@ const deleteConversation = useCallback(async (id: number) => {
   await api.deleteConversation(id);
 
   const key = String(id);
+  controllers.current[key]?.abort();
   setConversations((current) => current.filter((conversation) => conversation.id !== id));
   loaded.current.delete(key);
   delete msgsRef.current[key];
@@ -239,6 +264,10 @@ const retry = useCallback(
   [run],
 );
 
+const stop = useCallback((id: number) => {
+  controllers.current[String(id)]?.abort();
+}, []);
+
   return (
     <ChatContext.Provider
       value={{
@@ -249,6 +278,7 @@ const retry = useCallback(
         sendMessage,
         deleteConversation,
         retry,
+        stop,
       }}
     >
       {children}

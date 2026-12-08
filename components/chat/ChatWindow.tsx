@@ -27,7 +27,7 @@ export default function ChatWindow({
 }: {
   conversationId?: string;
 }) {
-  const { messages, status, sendMessage, retry, loadMessages } = useChat();
+  const { messages, status, sendMessage, retry, loadMessages, stop } = useChat();
   const { t } = useLanguage();
   const router = useRouter();
   const parsedId = conversationId ? Number(conversationId) : null;
@@ -147,6 +147,11 @@ export default function ChatWindow({
               void handleSend(text);
             }}
             sending={loading || creating}
+            onStop={
+              st?.streaming && numericId !== null
+                ? () => stop(numericId)
+                : undefined
+            }
             leadingAction={<PdfUpload />}
           />
           <p className="mt-3 text-center text-[11px] text-neutral-400">

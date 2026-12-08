@@ -154,6 +154,7 @@ export async function streamMessage(
   conversationId: number,
   messages: ChatRequestMessage[],
   onChunk: (chunk: string) => void,
+  signal?: AbortSignal,
 ): Promise<void> {
   const token =
     typeof window === "undefined"
@@ -169,6 +170,7 @@ export async function streamMessage(
       conversation_id: conversationId,
       messages,
     }),
+    signal,
   });
 
   if (!res.ok) {
