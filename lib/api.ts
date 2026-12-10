@@ -53,6 +53,17 @@ function notifyUnauthorized(response: Response) {
   }
 }
 
+/** Error thrown for non-2xx responses; keeps the HTTP status for callers. */
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    public readonly status: number,
+  ) {
+    super(message);
+    this.name = "ApiError";
+  }
+}
+
 async function throwRequestError(response: Response): Promise<never> {
   const body: { detail?: unknown } | null = await response
     .json()
@@ -71,7 +82,7 @@ async function throwRequestError(response: Response): Promise<never> {
         ? body.detail.map((item) => item.msg).join(". ")
       : `Request failed (${response.status})`;
 
-  throw new Error(message);
+  throw new ApiError(message, response.status);
 }
 
 export interface AuthUser {
@@ -98,6 +109,36 @@ export async function login(
   return http<LoginResponse>("/auth/login", {
     method: "POST",
     body: JSON.stringify({ email, password }),
+  });
+}
+
+export async function forgotPassword(email: string): Promise<{ message: string }> {
+  return http<{ message: string }>("/auth/forgot-password", {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  });
+}
+
+/** Checks a reset link before showing the form; throws ApiError 400 when invalid. */
+export async function verifyResetToken(
+  token: string,
+): Promise<{ valid: boolean; expires_at: string }> {
+  return http<{ valid: boolean; expires_at: string }>(
+    "/auth/reset-password/verify",
+    {
+      method: "POST",
+      body: JSON.stringify({ token }),
+    },
+  );
+}
+
+export async function resetPassword(
+  token: string,
+  newPassword: string,
+): Promise<{ message: string }> {
+  return http<{ message: string }>("/auth/reset-password", {
+    method: "POST",
+    body: JSON.stringify({ token, new_password: newPassword }),
   });
 }
 

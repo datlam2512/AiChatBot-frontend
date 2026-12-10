@@ -17,7 +17,12 @@ export default function ChatLayout({ children }: { children: ReactNode }) {
   const { token, ready } = useAuth();
   const { conversations } = useChat();
   const { t } = useLanguage();
-  const isAuthPage = pathname === "/login" || pathname === "/register";
+  const isAuthPage = [
+    "/login",
+    "/register",
+    "/forgot-password",
+    "/reset-password",
+  ].includes(pathname);
 
   useEffect(() => {
     if (ready && !token && !isAuthPage) router.replace("/login");
