@@ -81,6 +81,19 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     };
   }, [ready, token]);
 
+  // Warn before reload/close while the AI is still answering:
+  // leaving cuts the stream and the answer is saved only partially.
+  const anyStreaming = Object.values(status).some((s) => s?.streaming);
+  useEffect(() => {
+    if (!anyStreaming) return;
+    const handler = (e: BeforeUnloadEvent) => {
+      e.preventDefault();
+      e.returnValue = ""; // required by some browsers to show the prompt
+    };
+    window.addEventListener("beforeunload", handler);
+    return () => window.removeEventListener("beforeunload", handler);
+  }, [anyStreaming]);
+
   const setMsgs = useCallback(
     (id: string, update: (m: Message[]) => Message[]) => {
       msgsRef.current = {
