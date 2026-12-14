@@ -160,9 +160,9 @@ export default function DocumentsPage() {
   };
 
   return (
-    <div className="h-full overflow-y-auto px-4 py-8 sm:px-8">
+    <div className="h-full overflow-y-auto px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-5 sm:px-8 sm:py-8">
       <div className="mx-auto max-w-4xl">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
               {t("docs.title")}
@@ -172,14 +172,14 @@ export default function DocumentsPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 sm:shrink-0">
             <button
               type="button"
               onClick={() => void loadDocuments()}
               disabled={loading}
               aria-label={t("docs.refreshList")}
               title={t("docs.refreshList")}
-              className="flex h-10 items-center gap-2 rounded-xl border border-neutral-200 px-3 text-sm transition hover:bg-neutral-100 disabled:opacity-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
+              className="flex h-10 shrink-0 items-center gap-2 rounded-xl border border-neutral-200 px-3 text-sm transition hover:bg-neutral-100 disabled:opacity-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
             >
               <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
               <span className="hidden sm:inline">{t("docs.refresh")}</span>
@@ -196,7 +196,7 @@ export default function DocumentsPage() {
               type="button"
               onClick={() => inputRef.current?.click()}
               disabled={uploading}
-              className="flex h-10 items-center gap-2 rounded-xl bg-neutral-900 px-4 text-sm font-medium text-white transition hover:bg-neutral-700 disabled:cursor-wait disabled:opacity-60 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
+              className="flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-neutral-900 px-4 text-sm font-medium text-white sm:flex-none transition hover:bg-neutral-700 disabled:cursor-wait disabled:opacity-60 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
             >
               {uploading ? (
                 <LoaderCircle size={16} className="animate-spin" />
@@ -218,7 +218,7 @@ export default function DocumentsPage() {
             }`}
           >
             {error && <AlertCircle size={17} className="mt-0.5 shrink-0" />}
-            <span>{error || success}</span>
+            <span className="min-w-0 break-words">{error || success}</span>
           </div>
         )}
 
@@ -263,9 +263,9 @@ export default function DocumentsPage() {
               {documents.map((document) => (
                 <li
                   key={document.id}
-                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900 sm:p-5"
+                  className="flex items-center gap-3 rounded-2xl border border-neutral-200 bg-white p-3 dark:border-neutral-800 dark:bg-neutral-900 sm:gap-4 sm:p-5"
                 >
-                  <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-300">
                       <FileText size={19} />
                     </div>
@@ -280,12 +280,12 @@ export default function DocumentsPage() {
                     </div>
                   </div>
 
-                  <div className="ml-auto flex items-center gap-2">
+                  <div className="flex shrink-0 items-center gap-1 sm:gap-2">
                     <button
                       type="button"
                       onClick={() => void handleView(document)}
                       aria-label={`${t("docs.viewDetails")}: ${document.filename}`}
-                      className="flex h-9 items-center gap-2 rounded-lg px-3 text-sm text-neutral-600 transition hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800"
+                      className="flex h-9 min-w-9 items-center justify-center gap-2 rounded-lg px-2 text-sm text-neutral-600 sm:px-3 transition hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-800"
                     >
                       <Eye size={16} />
                       <span className="hidden sm:inline">{t("docs.viewDetails")}</span>
@@ -299,7 +299,7 @@ export default function DocumentsPage() {
                       aria-label={t("docs.deleteDocument", {
                         filename: document.filename,
                       })}
-                      className="flex h-9 items-center gap-2 rounded-lg px-3 text-sm text-red-600 transition hover:bg-red-50 disabled:cursor-wait disabled:opacity-50 dark:text-red-400 dark:hover:bg-red-950/40"
+                      className="flex h-9 min-w-9 items-center justify-center gap-2 rounded-lg px-2 text-sm text-red-600 sm:px-3 transition hover:bg-red-50 disabled:cursor-wait disabled:opacity-50 dark:text-red-400 dark:hover:bg-red-950/40"
                     >
                       <Trash2 size={16} />
                       <span className="hidden sm:inline">{t("docs.delete")}</span>
@@ -323,7 +323,7 @@ export default function DocumentsPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="document-detail-title"
-            className="w-full max-w-lg rounded-2xl border border-neutral-200 bg-white p-5 shadow-2xl dark:border-neutral-700 dark:bg-neutral-900 sm:p-6"
+            className="max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-2xl border border-neutral-200 bg-white p-5 shadow-2xl dark:border-neutral-700 dark:bg-neutral-900 sm:p-6"
           >
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
@@ -396,7 +396,7 @@ export default function DocumentsPage() {
             aria-modal="true"
             aria-labelledby="delete-document-title"
             aria-describedby="delete-document-description"
-            className="w-full max-w-md rounded-2xl border border-neutral-200 bg-white p-5 shadow-2xl dark:border-neutral-700 dark:bg-neutral-900 sm:p-6"
+            className="max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-neutral-200 bg-white p-5 shadow-2xl dark:border-neutral-700 dark:bg-neutral-900 sm:p-6"
           >
             <div className="flex items-start gap-4">
               <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600 dark:bg-red-950/60 dark:text-red-400">
@@ -406,7 +406,7 @@ export default function DocumentsPage() {
                 <h2 id="delete-document-title" className="text-lg font-semibold">
                   {t("docs.deleteTitle")}
                 </h2>
-                <p id="delete-document-description" className="mt-2 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+                <p id="delete-document-description" className="mt-2 break-words text-sm leading-6 text-neutral-500 dark:text-neutral-400">
                   {t("docs.deleteDescription", {
                     filename: documentToDelete.filename,
                   })}
@@ -432,7 +432,7 @@ export default function DocumentsPage() {
               </p>
             )}
 
-            <div className="mt-6 flex justify-end gap-3">
+            <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-3">
               <button
                 type="button"
                 onClick={() => {
@@ -440,7 +440,7 @@ export default function DocumentsPage() {
                   setDeleteError("");
                 }}
                 disabled={deletingId !== null}
-                className="h-10 rounded-xl border border-neutral-200 px-4 text-sm font-medium transition hover:bg-neutral-100 disabled:opacity-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                className="h-11 rounded-xl border border-neutral-200 px-4 text-sm font-medium transition sm:h-10 hover:bg-neutral-100 disabled:opacity-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
               >
                 {t("docs.cancel")}
               </button>
@@ -448,7 +448,7 @@ export default function DocumentsPage() {
                 type="button"
                 onClick={() => void confirmDelete()}
                 disabled={deletingId !== null}
-                className="flex h-10 items-center gap-2 rounded-xl bg-red-600 px-4 text-sm font-medium text-white transition hover:bg-red-700 disabled:cursor-wait disabled:opacity-60"
+                className="flex h-11 items-center justify-center gap-2 rounded-xl bg-red-600 px-4 sm:h-10 text-sm font-medium text-white transition hover:bg-red-700 disabled:cursor-wait disabled:opacity-60"
               >
                 {deletingId !== null && <LoaderCircle size={16} className="animate-spin" />}
                 {deletingId !== null

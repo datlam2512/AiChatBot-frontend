@@ -82,14 +82,14 @@ export default function ForgotPasswordForm() {
           <p className="text-sm font-medium text-violet-700 dark:text-violet-300">
             {t("auth.forgotEyebrow")}
           </p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight">
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
             {t("auth.forgotTitle")}
           </h2>
           <p className="mt-2 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
             {t("auth.forgotDescription")}
           </p>
 
-          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4 sm:mt-8 sm:space-y-5">
             <div>
               <label htmlFor="email" className="mb-2 block text-sm font-medium">
                 {t("auth.email")}

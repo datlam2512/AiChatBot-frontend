@@ -18,14 +18,14 @@ export default function MessageList({ messages, loading, error, onRetry }: Props
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <div className="mx-auto flex max-w-3xl flex-col gap-8 px-4 py-8 sm:px-6">
+      <div className="mx-auto flex max-w-3xl flex-col gap-6 px-3 py-5 sm:gap-8 sm:px-6 sm:py-8">
         {messages.map((m) => <MessageBubble key={m.id} message={m} />)}
         {loading && <TypingIndicator />}
         {error && (
           <div className="flex items-center gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
             <AlertCircle size={18} className="shrink-0" />
-            <span className="flex-1">{error}</span>
-            <button onClick={onRetry} className="flex items-center gap-1 rounded-lg px-2 py-1 font-medium hover:bg-red-100 dark:hover:bg-red-900/50">
+            <span className="min-w-0 flex-1 break-words">{error}</span>
+            <button onClick={onRetry} className="flex shrink-0 items-center gap-1 rounded-lg px-2 py-1 font-medium hover:bg-red-100 dark:hover:bg-red-900/50">
               <RotateCw size={14} /> {t("chat.retry")}
             </button>
           </div>

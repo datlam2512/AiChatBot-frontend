@@ -10,11 +10,11 @@ export default function AuthShell({ children }: { children: ReactNode }) {
   const { t } = useLanguage();
 
   return (
-    <main className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-[#f7f8fc] px-4 py-10 text-neutral-900 dark:bg-[#090b12] dark:text-neutral-100 sm:px-6">
+    <main className="relative flex min-h-dvh items-center justify-center overflow-x-hidden bg-[#f7f8fc] px-3 py-[max(1.25rem,env(safe-area-inset-top))] text-neutral-900 dark:bg-[#090b12] dark:text-neutral-100 sm:px-6 sm:py-10">
       <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-violet-300/30 blur-3xl dark:bg-violet-600/15" />
       <div className="pointer-events-none absolute -bottom-40 -right-24 h-[28rem] w-[28rem] rounded-full bg-sky-300/30 blur-3xl dark:bg-sky-500/10" />
 
-      <div className="relative grid w-full max-w-5xl overflow-hidden rounded-[2rem] border border-white/80 bg-white/80 shadow-[0_32px_100px_-40px_rgba(27,39,94,0.3)] backdrop-blur-xl dark:border-white/10 dark:bg-neutral-900/80 dark:shadow-black/40 md:min-h-[620px] md:grid-cols-[1fr_0.95fr]">
+      <div className="relative grid w-full max-w-md overflow-hidden rounded-3xl border md:max-w-5xl md:rounded-[2rem] border-white/80 bg-white/80 shadow-[0_32px_100px_-40px_rgba(27,39,94,0.3)] backdrop-blur-xl dark:border-white/10 dark:bg-neutral-900/80 dark:shadow-black/40 md:min-h-[620px] md:grid-cols-[1fr_0.95fr]">
         <section className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 p-10 text-white md:flex lg:p-12">
           <div className="absolute -right-24 -top-20 h-72 w-72 rounded-full border border-white/15" />
           <div className="absolute -right-10 -top-6 h-44 w-44 rounded-full border border-white/15" />
@@ -52,7 +52,7 @@ export default function AuthShell({ children }: { children: ReactNode }) {
           </p>
         </section>
 
-        <section className="flex items-center justify-center px-6 py-10 sm:px-10 md:px-12 lg:px-16">
+        <section className="flex items-center justify-center px-5 py-7 sm:px-10 sm:py-10 md:px-12 lg:px-16">
           <div className="w-full max-w-sm">
             <div className="mb-6 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-sm font-semibold md:hidden">

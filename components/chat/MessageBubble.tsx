@@ -12,7 +12,7 @@ export default function MessageBubble({ message }: { message: Message }) {
   if (message.role === "user") {
     return (
       <div className="flex justify-end">
-        <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-[1.5rem] bg-neutral-100 px-5 py-3 text-[15px] leading-6 dark:bg-neutral-800">
+        <div className="max-w-[85%] whitespace-pre-wrap rounded-[1.25rem] bg-neutral-100 px-4 py-2.5 text-[15px] leading-6 [overflow-wrap:anywhere] dark:bg-neutral-800 sm:rounded-[1.5rem] sm:px-5 sm:py-3">
           {message.content}
         </div>
       </div>
@@ -28,8 +28,8 @@ export default function MessageBubble({ message }: { message: Message }) {
   };
 
   return (
-    <div className="flex gap-3 sm:gap-4">
-      <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-900">
+    <div className="flex gap-2.5 sm:gap-4">
+      <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full sm:h-8 sm:w-8 bg-neutral-900 text-white dark:bg-white dark:text-neutral-900">
         <Sparkles size={15} strokeWidth={1.8} />
       </div>
       <div className="min-w-0 flex-1">

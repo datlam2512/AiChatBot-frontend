@@ -73,9 +73,9 @@ export default function PdfUpload() {
       {(uploading || error || result) && (
         <div
           aria-live="polite"
-          className="absolute bottom-full left-0 z-30 mb-3 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border border-neutral-200 bg-white p-4 shadow-xl dark:border-neutral-700 dark:bg-neutral-800"
+          className="absolute bottom-full left-0 z-30 mb-3 w-[min(18rem,calc(100vw-3.5rem))] rounded-2xl border border-neutral-200 bg-white p-4 shadow-xl dark:border-neutral-700 dark:bg-neutral-800"
         >
-          <div className="mb-2 flex items-center justify-between">
+          <div className="mb-2 flex items-center justify-between gap-2">
             <p className="text-sm font-semibold">
               {uploading
                 ? t("chat.processingDocument")

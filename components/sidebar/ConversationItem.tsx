@@ -74,7 +74,7 @@ export default function ConversationItem({ conversation, active, onNavigate }: {
             aria-modal="true"
             aria-labelledby={`delete-title-${conversation.id}`}
             aria-describedby={`delete-description-${conversation.id}`}
-            className="w-full max-w-sm rounded-2xl border border-neutral-200 bg-white p-5 shadow-2xl dark:border-neutral-700 dark:bg-neutral-900"
+            className="max-h-[calc(100dvh-2rem)] w-full max-w-sm overflow-y-auto rounded-2xl border border-neutral-200 bg-white p-5 shadow-2xl dark:border-neutral-700 dark:bg-neutral-900"
           >
             <div className="flex items-start justify-between gap-4">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-600 dark:bg-red-950/60 dark:text-red-400">
@@ -102,12 +102,12 @@ export default function ConversationItem({ conversation, active, onNavigate }: {
             >
               {t("conversation.deleteDescription", { title: conversation.title })}
             </p>
-            <div className="mt-6 flex justify-end gap-2">
+            <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <button
                 type="button"
                 onClick={() => setConfirmOpen(false)}
                 disabled={deleting}
-                className="rounded-xl border border-neutral-200 px-4 py-2.5 text-sm font-medium transition hover:bg-neutral-100 disabled:opacity-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
+                className="rounded-xl border border-neutral-200 px-4 py-3 text-sm font-medium transition sm:py-2.5 hover:bg-neutral-100 disabled:opacity-50 dark:border-neutral-700 dark:hover:bg-neutral-800"
               >
                 {t("conversation.cancel")}
               </button>
@@ -115,7 +115,7 @@ export default function ConversationItem({ conversation, active, onNavigate }: {
                 type="button"
                 onClick={() => void handleDelete()}
                 disabled={deleting || busy}
-                className="inline-flex min-w-24 items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-w-24 items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-3 sm:py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {deleting && <LoaderCircle size={16} className="animate-spin" />}
                 {deleting

@@ -25,14 +25,14 @@ function CodeBlock({ lang, code }: { lang: string; code: string }) {
     } catch {}
   };
   return (
-    <div className="overflow-hidden rounded-xl border border-neutral-200 bg-neutral-950 text-neutral-100 dark:border-neutral-700">
+    <div className="max-w-full overflow-hidden rounded-xl border border-neutral-200 bg-neutral-950 text-neutral-100 dark:border-neutral-700">
       <div className="flex items-center justify-between bg-neutral-800 px-3 py-1.5 text-xs text-neutral-300">
         <span>{lang || "code"}</span>
         <button onClick={copy} className="flex items-center gap-1 hover:text-white">
           {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? t("chat.copied") : t("chat.copyCode")}
         </button>
       </div>
-      <pre className="overflow-x-auto p-3 text-sm leading-relaxed"><code className="font-mono">{code}</code></pre>
+      <pre className="overflow-x-auto p-3 text-[13px] leading-relaxed [overflow-wrap:normal] sm:text-sm"><code className="font-mono">{code}</code></pre>
     </div>
   );
 }
@@ -80,5 +80,5 @@ export default function Markdown({ text }: { text: string }) {
     last = re.lastIndex;
   }
   if (last < text.length) parts.push(<TextBlock key={parts.length} text={text.slice(last)} />);
-  return <div className="space-y-3 break-words text-[15px] leading-7">{parts}</div>;
+  return <div className="min-w-0 space-y-3 text-[15px] leading-7 [overflow-wrap:anywhere]">{parts}</div>;
 }
